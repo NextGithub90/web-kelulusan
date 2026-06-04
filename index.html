@@ -84,23 +84,7 @@
 <body
     class="font-jakarta bg-[#090f1d] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-goldAccent/30 selection:text-white">
 
-    <!-- TOP HEADER / NAV (ADMIN & DEMO ACCESSIBILITY - NO PRINT) -->
-    <header
-        class="w-full bg-premiumNavy/70 backdrop-blur-md border-b border-goldAccent/10 py-3.5 px-4 z-50 sticky top-0 no-print">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-2">
-                <div class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
-                <span class="text-xs text-slate-400 font-medium font-sans">Sistem Pengumuman Kelulusan Online</span>
-            </div>
-            <div class="flex items-center space-x-3">
-                <button onclick="toggleAdminPanel()"
-                    class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-goldAccent/20 hover:border-goldAccent/50 text-xs text-goldAccent transition duration-200">
-                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
-                    <span>Kelola Data Siswa</span>
-                </button>
-            </div>
-        </div>
-    </header>
+    <!-- TOP HEADER (Dihapus agar tidak terlihat oleh siswa) -->
 
     <!-- MAIN APP CONTAINER -->
     <main class="flex-grow flex items-center justify-center p-4 md:p-8 relative">
@@ -397,8 +381,7 @@
                 </div>
                 <h3 class="text-lg font-bold text-slate-100">Siswa Tidak Terdaftar</h3>
                 <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                    Nama atau NISN tersebut tidak terdaftar di sistem. Apakah Anda ingin membuat simulasi surat
-                    kelulusan instan menggunakan data input Anda secara otomatis?
+                    Data tidak ditemukan. Pastikan Nama Lengkap dan NISN yang Anda masukkan sudah sesuai.
                 </p>
 
                 <div class="bg-premiumDark/60 border border-slate-800 rounded-xl p-4 my-4 text-left">
@@ -407,14 +390,10 @@
                     <p class="text-xs font-mono text-slate-400 mt-0.5" id="notfound-preview-nisn"></p>
                 </div>
 
-                <div class="flex space-x-3">
+                <div class="flex justify-center mt-2">
                     <button onclick="closeModal('modal-not-found')"
-                        class="flex-1 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-medium transition duration-200">
-                        Batal
-                    </button>
-                    <button onclick="handleAutoGenerateGraduation()"
-                        class="flex-1 py-2.5 rounded-xl gold-btn-gradient text-premiumDark text-xs font-bold shadow-lg transition duration-200">
-                        Buat Surat Instan
+                        class="w-full py-2.5 rounded-xl gold-btn-gradient text-premiumDark text-xs font-bold shadow-lg transition duration-200">
+                        Kembali
                     </button>
                 </div>
             </div>

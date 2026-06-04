@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan - SD NEGERI PANDANPANCUR 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display, & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti untuk efek selebrasi kelulusan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- html2pdf.js untuk export PDF kualitas tinggi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        premiumDark: '#0b1325',
+                        premiumNavy: '#111c36',
+                        goldAccent: {
+                            light: '#fcd34d',
+                            DEFAULT: '#dfb76c',
+                            dark: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .page-transition {
+            transition: all 0.4s ease-in-out;
+        }
+
+        .gold-btn-gradient {
+            background: linear-gradient(135deg, #f3c675 0%, #dfb76c 50%, #c29b4f 100%);
+        }
+
+        .gold-btn-gradient:hover {
+            background: linear-gradient(135deg, #ffe0a3 0%, #ecc980 50%, #d8b062 100%);
+            box-shadow: 0 0 15px rgba(223, 183, 108, 0.4);
+        }
+
+        .gold-double-border {
+            border: 4px double #dfb76c;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                background: #fdfbf7 !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="font-jakarta bg-[#090f1d] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-goldAccent/30 selection:text-white">
+
+    <!-- TOP HEADER / NAV (ADMIN & DEMO ACCESSIBILITY - NO PRINT) -->
+    <header
+        class="w-full bg-premiumNavy/70 backdrop-blur-md border-b border-goldAccent/10 py-3.5 px-4 z-50 sticky top-0 no-print">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
+                <span class="text-xs text-slate-400 font-medium font-sans">Sistem Pengumuman Kelulusan Online</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleAdminPanel()"
+                    class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-goldAccent/20 hover:border-goldAccent/50 text-xs text-goldAccent transition duration-200">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    <span>Kelola Data Siswa</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="flex-grow flex items-center justify-center p-4 md:p-8 relative">
+        <!-- Floating Glow Deco -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-goldAccent/5 blur-[120px]"></div>
+            <div class="absolute bottom-10 -right-40 w-96 h-96 rounded-full bg-blue-500/5 blur-[120px]"></div>
+        </div>
+
+        <!-- ================= PAGE 1: PORTAL SISWA (DARK THEME - FOTO 1) ================= -->
+        <section id="page-login" class="w-full max-w-lg mx-auto py-6 page-transition block">
+            <!-- School Brand Header -->
+            <div class="flex flex-col items-center mb-8 text-center">
+                <div class="relative mb-4 group">
+                    <div
+                        class="absolute -inset-1 rounded-full bg-gradient-to-r from-yellow-600 to-amber-400 opacity-60 blur-sm">
+                    </div>
+                    <div
+                        class="relative w-24 h-24 rounded-full bg-premiumNavy border-2 border-goldAccent flex flex-col items-center justify-center shadow-2xl">
+                        <span
+                            class="font-cinzel text-2xl font-bold tracking-wider text-goldAccent leading-none">S<sub>2</sub></span>
+                        <span
+                            class="text-[8px] font-bold text-slate-300 tracking-[0.25em] mt-1.5 uppercase">Pandanpancur</span>
+                    </div>
+                </div>
+
+                <p class="text-[11px] font-bold tracking-[0.25em] text-goldAccent-light uppercase mb-1">Pemerintah
+                    Provinsi Jawa Timur</p>
+                <h1 class="font-cinzel text-2xl md:text-3xl font-bold text-slate-100 tracking-wide">SD NEGERI
+                    PANDANPANCUR 2</h1>
+
+                <!-- Divider Pattern -->
+                <div class="flex items-center justify-center space-x-4 my-4 w-full max-w-xs">
+                    <div class="h-[1px] bg-gradient-to-r from-transparent to-goldAccent/30 flex-grow"></div>
+                    <div class="rotate-45 w-1.5 h-1.5 border border-goldAccent bg-premiumDark"></div>
+                    <div class="h-[1px] bg-gradient-to-l from-transparent to-goldAccent/30 flex-grow"></div>
+                </div>
+
+                <h2 class="text-xl md:text-2xl font-playfair font-semibold text-slate-200">Pengumuman Kelulusan</h2>
+                <p class="text-xs font-semibold text-goldAccent tracking-widest mt-1">Tahun Pelajaran 2025/2026</p>
+            </div>
+
+            <!-- Portal Card -->
+            <div
+                class="bg-premiumNavy/40 backdrop-blur-lg border border-goldAccent/20 rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
+                <div
+                    class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-yellow-600 via-goldAccent to-yellow-600">
+                </div>
+
+                <div class="flex flex-col items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-goldAccent/10 flex items-center justify-center mb-2.5">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-goldAccent"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold tracking-wide text-slate-200">Portal Siswa</h3>
+                    <p class="text-xs text-slate-400 text-center mt-1">Masukkan data diri untuk melihat hasil pengumuman
+                        kelulusan</p>
+                </div>
+
+                <!-- Input Form -->
+                <form id="loginForm" onsubmit="handleCheckGraduation(event)" class="space-y-4">
+                    <div>
+                        <label for="studentName"
+                            class="block text-xs font-semibold uppercase tracking-wider text-goldAccent mb-2 flex items-center">
+                            <i data-lucide="user" class="w-3.5 h-3.5 mr-1.5"></i> Nama Lengkap
+                        </label>
+                        <input type="text" id="studentName" placeholder="Masukkan nama lengkap" required
+                            class="w-full bg-premiumDark/80 border border-slate-700/80 rounded-xl px-4 py-3.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-goldAccent focus:ring-1 focus:ring-goldAccent transition duration-200">
+                    </div>
+
+                    <div>
+                        <label for="studentNisn"
+                            class="block text-xs font-semibold uppercase tracking-wider text-goldAccent mb-2 flex items-center">
+                            <i data-lucide="hash" class="w-3.5 h-3.5 mr-1.5"></i> NISN
+                        </label>
+                        <input type="text" id="studentNisn" placeholder="Masukkan 10 digit NISN" maxlength="10" required
+                            class="w-full bg-premiumDark/80 border border-slate-700/80 rounded-xl px-4 py-3.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-goldAccent focus:ring-1 focus:ring-goldAccent transition duration-200 font-mono">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                        class="w-full gold-btn-gradient text-premiumDark font-bold py-3.5 px-6 rounded-xl transition duration-300 flex items-center justify-center space-x-2 shadow-lg hover:scale-[1.01] active:scale-[0.99] mt-6 text-sm">
+                        <span class="tracking-wide">Lihat Pengumuman</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Security Footer -->
+            <div class="flex items-center justify-center space-x-2 text-slate-500 text-[11px] mt-6 text-center">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <p>Data Anda aman dan hanya dapat diakses oleh Anda</p>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: LOADING SCREEN ================= -->
+        <section id="page-loading" class="w-full max-w-md mx-auto py-12 page-transition hidden text-center">
+            <div class="relative w-16 h-16 mx-auto mb-6">
+                <div class="absolute inset-0 rounded-full border-4 border-slate-800"></div>
+                <div
+                    class="absolute inset-0 rounded-full border-4 border-t-goldAccent border-r-goldAccent animate-spin">
+                </div>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-200 tracking-wide" id="loading-status">Mencari Data...</h3>
+            <p class="text-xs text-slate-500 mt-2" id="loading-substatus">Memverifikasi kecocokan NISN</p>
+        </section>
+
+        <!-- ================= PAGE 3: HASIL SURAT (IVORY THEME - FOTO 2 & 3 & 4) ================= -->
+        <section id="page-result" class="w-full max-w-3xl mx-auto py-2 page-transition hidden">
+            <!-- Action Toolbar (Kembali & Unduh - NO PRINT) -->
+            <div class="flex justify-between items-center gap-3 mb-6 no-print">
+                <button onclick="goToPage('login')"
+                    class="flex items-center space-x-2 px-4 py-2 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs rounded-lg transition duration-200">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-goldAccent"></i>
+                    <span>Kembali</span>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.print()"
+                        class="flex items-center space-x-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg transition duration-200">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>Cetak</span>
+                    </button>
+                    <button onclick="downloadCertificatePDF()"
+                        class="flex items-center space-x-2 px-5 py-2 gold-btn-gradient text-premiumDark font-bold text-xs rounded-lg transition duration-200 shadow-md">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Unduh PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KERTAS SURAT (A4 Ivory Style) -->
+            <div id="certificate-print-area"
+                class="bg-[#fdfbf7] text-[#1c1917] p-8 md:p-12 rounded-lg shadow-2xl relative border-[12px] border-white print-container">
+                <!-- Dual Golden Frame -->
+                <div class="absolute inset-2 border border-goldAccent/30 pointer-events-none"></div>
+                <div class="absolute inset-3 border-2 border-goldAccent/60 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <!-- KOP SURAT (Header) -->
+                    <div class="flex flex-col items-center text-center border-b-[3px] border-slate-900 pb-4 mb-5">
+                        <!-- S2 School Logo -->
+                        <div
+                            class="w-14 h-14 rounded-full bg-[#111c36] border-2 border-[#dfb76c] flex flex-col items-center justify-center shadow-md mb-2">
+                            <span
+                                class="font-cinzel text-sm font-bold tracking-wider text-[#dfb76c] leading-none">S2</span>
+                            <span
+                                class="text-[5px] font-semibold text-slate-300 tracking-[0.15em] mt-0.5 uppercase">Pandanpancur</span>
+                        </div>
+                        <p class="text-[10px] md:text-xs font-bold tracking-[0.25em] text-[#854d0e] uppercase">
+                            Pemerintah Provinsi Jawa Timur</p>
+                        <h2 class="font-cinzel text-xl md:text-2xl font-bold text-slate-900 tracking-wide mt-0.5">SD
+                            NEGERI PANDANPANCUR 2</h2>
+                        <p class="text-[11px] text-slate-600 font-medium">Kec. Deket, Kab. Lamongan, Jawa Timur</p>
+                    </div>
+
+                    <!-- Triple Diamond Separator -->
+                    <div class="flex items-center justify-center space-x-2.5 mb-5">
+                        <div class="rotate-45 w-1.5 h-1.5 bg-goldAccent-dark"></div>
+                        <div class="rotate-45 w-2.5 h-2.5 bg-goldAccent-dark"></div>
+                        <div class="rotate-45 w-1.5 h-1.5 bg-goldAccent-dark"></div>
+                    </div>
+
+                    <!-- Dokumen Title -->
+                    <div class="text-center mb-6">
+                        <p class="text-xs font-bold tracking-[0.25em] text-[#854d0e] uppercase">Surat Keterangan</p>
+                        <h1 class="font-playfair text-2xl md:text-3xl font-bold text-slate-900 mt-1">Pengumuman
+                            Kelulusan</h1>
+                        <p class="text-xs text-slate-500 italic mt-1 font-medium">Tahun Pelajaran 2025/2026</p>
+                    </div>
+
+                    <!-- Pembuka -->
+                    <p
+                        class="text-xs md:text-sm text-slate-700 leading-relaxed text-center max-w-xl mx-auto mb-6 font-medium">
+                        Berdasarkan hasil rapat pleno dewan guru dan kriteria kelulusan yang telah ditetapkan, dengan
+                        ini dinyatakan bahwa peserta didik:
+                    </p>
+
+                    <!-- KARTU DATA SISWA (Simpel & Bersih - Foto 2 & 3) -->
+                    <div
+                        class="max-w-xl mx-auto bg-[#fdfaf2] border border-[#e7e5e4] rounded-2xl p-5 md:p-6 text-left shadow-sm">
+                        <div class="space-y-4">
+                            <div>
+                                <span
+                                    class="block text-[10px] font-bold tracking-[0.15em] text-[#a16207] uppercase">Nama
+                                    Lengkap</span>
+                                <span id="cert-name"
+                                    class="font-playfair text-lg md:text-xl font-bold text-[#1c1917] tracking-wide block mt-0.5">AHMAD
+                                    HAZMI WIBOWO</span>
+                            </div>
+
+                            <div>
+                                <span
+                                    class="block text-[10px] font-bold tracking-[0.15em] text-[#a16207] uppercase">NISN</span>
+                                <span id="cert-nisn"
+                                    class="font-playfair text-base md:text-lg text-slate-800 tracking-wide block mt-0.5">0081016983</span>
+                            </div>
+
+                            <div>
+                                <span
+                                    class="block text-[10px] font-bold tracking-[0.15em] text-[#a16207] uppercase">Jenis
+                                    Kelamin</span>
+                                <span id="cert-gender"
+                                    class="font-playfair text-sm md:text-base text-slate-800 block mt-0.5">Laki-laki</span>
+                            </div>
+
+                            <div>
+                                <span
+                                    class="block text-[10px] font-bold tracking-[0.15em] text-[#a16207] uppercase">Jenjang</span>
+                                <span id="cert-level"
+                                    class="font-playfair text-sm md:text-base text-slate-800 block mt-0.5">Sekolah
+                                    Menengah Atas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STATUS & KETERANGAN BAWAH (Foto 4) -->
+                    <div class="text-center mt-8 space-y-4">
+                        <p class="text-xs md:text-sm text-slate-600 tracking-wide font-medium">Dinyatakan:</p>
+
+                        <!-- Green Badge LULUS -->
+                        <div class="flex justify-center">
+                            <div id="cert-status-badge"
+                                class="bg-[#0f9d58] text-white font-playfair text-2xl md:text-3xl font-bold tracking-widest px-14 py-3 rounded-2xl shadow-md min-w-[200px] inline-block uppercase">
+                                LULUS
+                            </div>
+                        </div>
+
+                        <!-- Ucapan Selamat Italic -->
+                        <p id="cert-status-quote"
+                            class="text-xs md:text-sm text-slate-500 italic max-w-md mx-auto leading-relaxed pt-2 font-medium">
+                            Selamat dan sukses! Semoga ilmu yang diperoleh menjadi bekal untuk melangkah menuju jenjang
+                            pendidikan yang lebih tinggi.
+                        </p>
+
+                        <!-- Tempat TTD (Kanan Bawah) -->
+                        <div class="text-right max-w-xl mx-auto pt-4 pr-2">
+                            <p class="text-xs md:text-sm text-slate-600 font-semibold">Pandanpancur, -</p>
+                            <div class="h-14"></div> <!-- Area kosong tanda tangan fisik -->
+                        </div>
+
+                        <!-- Dashed Line -->
+                        <div class="border-t border-dashed border-slate-300 my-5 max-w-xl mx-auto"></div>
+
+                        <!-- Catatan Penting -->
+                        <div
+                            class="bg-[#fcf8e3] border border-[#fbeed5] rounded-xl p-4 text-left max-w-xl mx-auto flex items-start space-x-3 shadow-sm">
+                            <div class="text-amber-600 mt-0.5 flex-shrink-0">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                            </div>
+                            <div class="text-[11px] md:text-xs text-amber-800 leading-relaxed font-medium">
+                                <strong>Catatan Penting:</strong> Jika ada perbedaan hasil pengumuman online dan manual
+                                maka yang menjadi acuan adalah dokumen kelulusan yang telah disahkan dan ditandatangani
+                                oleh Kepala Sekolah.
+                            </div>
+                        </div>
+
+                        <!-- Gold Bottom Deco -->
+                        <div class="flex items-center justify-center space-x-2 pt-6 opacity-30">
+                            <div class="h-[1px] bg-[#dfb76c] w-12"></div>
+                            <div class="rotate-45 w-1.5 h-1.5 bg-[#dfb76c]"></div>
+                            <div class="h-[1px] bg-[#dfb76c] w-12"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SYSTEM ALERTS/NOTIFICATIONS (NO PRINT) -->
+    <div id="custom-alert"
+        class="fixed bottom-6 right-6 z-[100] max-w-sm w-full bg-slate-900 border border-slate-800 text-slate-200 p-4 rounded-xl shadow-2xl flex items-start space-x-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div id="alert-icon-wrapper" class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+            <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-grow">
+            <h4 id="alert-title" class="font-semibold text-sm text-slate-100 font-sans">Notifikasi</h4>
+            <p id="alert-message" class="text-xs text-slate-400 mt-1 font-sans">Pemberitahuan.</p>
+        </div>
+        <button onclick="hideAlert()" class="text-slate-500 hover:text-slate-300 flex-shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- MODAL: DATA TIDAK DITEMUKAN (AUTOGENERATE PERMISSION) -->
+    <div id="modal-not-found"
+        class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[110] flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-premiumNavy border border-goldAccent/20 max-w-md w-full rounded-2xl p-6 shadow-2xl relative">
+            <button onclick="closeModal('modal-not-found')"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-200">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search" class="w-6 h-6 text-goldAccent"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-100">Siswa Tidak Terdaftar</h3>
+                <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                    Nama atau NISN tersebut tidak terdaftar di sistem. Apakah Anda ingin membuat simulasi surat
+                    kelulusan instan menggunakan data input Anda secara otomatis?
+                </p>
+
+                <div class="bg-premiumDark/60 border border-slate-800 rounded-xl p-4 my-4 text-left">
+                    <p class="text-[10px] font-bold text-goldAccent uppercase tracking-widest">Detail Input:</p>
+                    <p class="text-sm font-semibold text-slate-200 mt-1" id="notfound-preview-name"></p>
+                    <p class="text-xs font-mono text-slate-400 mt-0.5" id="notfound-preview-nisn"></p>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button onclick="closeModal('modal-not-found')"
+                        class="flex-1 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 text-xs font-medium transition duration-200">
+                        Batal
+                    </button>
+                    <button onclick="handleAutoGenerateGraduation()"
+                        class="flex-1 py-2.5 rounded-xl gold-btn-gradient text-premiumDark text-xs font-bold shadow-lg transition duration-200">
+                        Buat Surat Instan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER: PANEL ADMIN / MANIPULASI DATA (NO-PRINT) -->
+    <div id="admin-panel"
+        class="fixed inset-y-0 right-0 w-full max-w-md bg-[#0b1325] border-l border-slate-800 z-[90] shadow-2xl flex flex-col justify-between transform translate-x-full transition-all duration-300 no-print">
+        <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-premiumNavy">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="database" class="w-4 h-4 text-goldAccent"></i>
+                <h3 class="font-bold text-sm tracking-wide text-slate-100">Database & Pengelolaan Demo</h3>
+            </div>
+            <button onclick="toggleAdminPanel()" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400 transition">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Admin Form & Lists -->
+        <div class="p-4 flex-grow overflow-y-auto space-y-5 text-xs">
+            <div class="bg-blue-950/40 border border-blue-900/30 rounded-xl p-3.5">
+                <h4 class="font-bold text-blue-400 flex items-center mb-1">
+                    <i data-lucide="info" class="w-3.5 h-3.5 mr-1"></i> Mode Simulasi Aktif
+                </h4>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Ubah status kelulusan secara dinamis untuk melihat tampilan surat versi LULUS atau TIDAK LULUS.
+                </p>
+            </div>
+
+            <!-- Form Tambah -->
+            <div class="bg-premiumNavy/40 border border-slate-800 rounded-xl p-4 space-y-3">
+                <h4 class="font-bold uppercase tracking-wider text-goldAccent flex items-center">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5 mr-1.5"></i> Tambah Data Baru
+                </h4>
+                <div>
+                    <label class="block text-slate-400 mb-1">Nama Lengkap</label>
+                    <input type="text" id="admin-add-name" placeholder="Contoh: AHMAD HAZMI WIBOWO"
+                        class="w-full bg-premiumDark border border-slate-700 rounded-lg p-2 text-slate-200 uppercase">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">10 Digit NISN</label>
+                        <input type="text" id="admin-add-nisn" placeholder="0081016983" maxlength="10"
+                            class="w-full bg-premiumDark border border-slate-700 rounded-lg p-2 text-slate-200 font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Jenis Kelamin</label>
+                        <select id="admin-add-gender"
+                            class="w-full bg-premiumDark border border-slate-700 rounded-lg p-2 text-slate-200">
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Status Kelulusan</label>
+                    <select id="admin-add-status"
+                        class="w-full bg-premiumDark border border-slate-700 rounded-lg p-2 text-slate-200 font-bold">
+                        <option value="LULUS" class="text-green-500 font-sans">LULUS</option>
+                        <option value="TIDAK LULUS" class="text-red-500 font-sans">TIDAK LULUS</option>
+                    </select>
+                </div>
+                <button onclick="handleAdminAddStudent()"
+                    class="w-full py-2 bg-goldAccent hover:bg-amber-500 text-premiumDark font-bold rounded-lg transition duration-200 font-sans">
+                    Masukkan ke Sistem
+                </button>
+            </div>
+
+            <!-- List Siswa -->
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-slate-300 mb-2 flex items-center">
+                    <i data-lucide="list" class="w-3.5 h-3.5 mr-1.5"></i> Daftar Siswa (<span
+                        id="admin-student-count">0</span>)
+                </h4>
+                <div class="space-y-2" id="admin-student-list">
+                    <!-- Javascript list renderer -->
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-800 bg-premiumNavy text-center text-[10px] text-slate-500 font-sans">
+            Sistem Kelulusan SD NEGERI PANDANPANCUR 2
+        </div>
+    </div>
+
+    <!-- GENERAL FOOTER (NO PRINT) -->
+    <footer
+        class="w-full bg-premiumNavy/40 py-4 px-4 text-center border-t border-slate-900 text-[10px] md:text-xs text-slate-500 no-print">
+        <p class="font-sans">&copy; 2026 SD NEGERI PANDANPANCUR 2. Seluruh Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- MAIN CONTROL JAVASCRIPT -->
+    <script>
+        // Database Siswa SD Negeri Pandanpancur 2
+        let databaseSiswa = [
+            {
+                nama: "Ahmad Alfarel Ardiansa",
+                nisn: "0143396119",
+                gender: "Laki-laki",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/001/35.24.101/2026"
+            },
+            {
+                nama: "Ahmad Rafif Aqila Pranaja",
+                nisn: "0141049544",
+                gender: "Laki-laki",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/002/35.24.101/2026"
+            },
+            {
+                nama: "Ainun Nailah Andanwangi",
+                nisn: "0145098823",
+                gender: "Perempuan",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/003/35.24.101/2026"
+            },
+            {
+                nama: "Ainur Rahma Meisyla",
+                nisn: "0146143574",
+                gender: "Perempuan",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/004/35.24.101/2026"
+            },
+            {
+                nama: "Akhmad Dwiky Alfiansyah",
+                nisn: "0138839165",
+                gender: "Laki-laki",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/005/35.24.101/2026"
+            },
+            {
+                nama: "Carrisa Sunny Zhafira Florenza",
+                nisn: "0141991237",
+                gender: "Perempuan",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/006/35.24.101/2026"
+            },
+            {
+                nama: "Mohammad Adi Masruh Natha",
+                nisn: "0144582613",
+                gender: "Laki-laki",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/007/35.24.101/2026"
+            },
+            {
+                nama: "Muhammad Abi Manyu",
+                nisn: "0143077928",
+                gender: "Laki-laki",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/008/35.24.101/2026"
+            },
+            {
+                nama: "Muhammad Guntur",
+                nisn: "0133579865",
+                gender: "Laki-laki",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/009/35.24.101/2026"
+            },
+            {
+                nama: "Prabu Yudha Wiranata",
+                nisn: "0138216778",
+                gender: "Laki-laki",
+                jenjang: "Sekolah Dasar",
+                status: "LULUS",
+                nomorSurat: "421.3/010/35.24.101/2026"
+            }
+        ];
+
+        let selectedStudent = null;
+        let tempInputName = "";
+        let tempInputNisn = "";
+
+        // On Load
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderAdminStudentList();
+        });
+
+        // Navigation Page Router
+        function goToPage(pageId) {
+            const pages = {
+                'login': document.getElementById('page-login'),
+                'loading': document.getElementById('page-loading'),
+                'result': document.getElementById('page-result')
+            };
+
+            Object.values(pages).forEach(p => {
+                if (p) {
+                    p.classList.add('hidden');
+                    p.classList.remove('block');
+                }
+            });
+
+            if (pages[pageId]) {
+                pages[pageId].classList.remove('hidden');
+                pages[pageId].classList.add('block');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Custom alert (No browser alert popups)
+        function showAlert(title, message, type = 'info') {
+            const alertEl = document.getElementById('custom-alert');
+            const alertTitle = document.getElementById('alert-title');
+            const alertMessage = document.getElementById('alert-message');
+            const iconWrapper = document.getElementById('alert-icon-wrapper');
+
+            alertTitle.innerText = title;
+            alertMessage.innerText = message;
+
+            if (type === 'success') {
+                iconWrapper.className = "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-green-500/20 text-green-400";
+                iconWrapper.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i>';
+            } else if (type === 'error') {
+                iconWrapper.className = "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-red-500/20 text-red-400";
+                iconWrapper.innerHTML = '<i data-lucide="alert-triangle" class="w-5 h-5"></i>';
+            } else {
+                iconWrapper.className = "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-amber-500/20 text-amber-400";
+                iconWrapper.innerHTML = '<i data-lucide="info" class="w-5 h-5"></i>';
+            }
+
+            lucide.createIcons();
+            alertEl.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            setTimeout(hideAlert, 4000);
+        }
+
+        function hideAlert() {
+            const alertEl = document.getElementById('custom-alert');
+            if (alertEl) {
+                alertEl.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Cari data kelulusan
+        function handleCheckGraduation(event) {
+            event.preventDefault();
+
+            const nameInput = document.getElementById('studentName').value.trim();
+            const nisnInput = document.getElementById('studentNisn').value.trim();
+
+            if (!nameInput || !nisnInput) {
+                showAlert("Peringatan", "Lengkapi semua isian nama dan NISN!", "error");
+                return;
+            }
+
+            if (nisnInput.length < 10 || isNaN(nisnInput)) {
+                showAlert("Input Salah", "NISN harus 10 digit angka!", "error");
+                return;
+            }
+
+            tempInputName = nameInput;
+            tempInputNisn = nisnInput;
+
+            goToPage('loading');
+
+            // Simulasi loader
+            setTimeout(() => {
+                // Normalisasi: lowercase + hapus spasi ganda + trim
+                function normalizeName(str) {
+                    return str.toLowerCase().trim().replace(/\s+/g, ' ');
+                }
+                const match = databaseSiswa.find(s =>
+                    s.nisn === nisnInput &&
+                    normalizeName(s.nama) === normalizeName(nameInput)
+                );
+
+                if (match) {
+                    renderCertificate(match);
+                    goToPage('result');
+                    showAlert("Sukses", "Data siswa berhasil diverifikasi!", "success");
+                    if (match.status === "LULUS") {
+                        triggerConfetti();
+                    }
+                } else {
+                    goToPage('login');
+                    document.getElementById('notfound-preview-name').innerText = nameInput;
+                    document.getElementById('notfound-preview-nisn').innerText = nisnInput;
+                    openModal('modal-not-found');
+                }
+            }, 1200);
+        }
+
+        // Generate data instan/fallback
+        function handleAutoGenerateGraduation() {
+            closeModal('modal-not-found');
+            goToPage('loading');
+
+            setTimeout(() => {
+                const autoSiswa = {
+                    nama: tempInputName.toUpperCase(),
+                    nisn: tempInputNisn,
+                    gender: "Laki-laki",
+                    jenjang: "Sekolah Dasar",
+                    status: "LULUS",
+                    nomorSurat: `421.3/${Math.floor(100 + Math.random() * 900)}/35.24.101/2026`
+                };
+
+                databaseSiswa.push(autoSiswa);
+                renderAdminStudentList();
+                renderCertificate(autoSiswa);
+                goToPage('result');
+                showAlert("Berhasil", "Data baru diaktifkan secara dinamis!", "success");
+                triggerConfetti();
+            }, 1000);
+        }
+
+        // Draw data siswa ke template surat kelulusan
+        function renderCertificate(student) {
+            selectedStudent = student;
+
+            document.getElementById('cert-name').innerText = student.nama;
+            document.getElementById('cert-nisn').innerText = student.nisn;
+            document.getElementById('cert-gender').innerText = student.gender;
+            document.getElementById('cert-level').innerText = student.jenjang;
+
+            const badge = document.getElementById('cert-status-badge');
+            const quote = document.getElementById('cert-status-quote');
+
+            badge.innerText = student.status;
+
+            if (student.status === "LULUS") {
+                badge.className = "bg-[#0f9d58] text-white font-playfair text-2xl md:text-3xl font-bold tracking-widest px-14 py-3 rounded-2xl shadow-md min-w-[200px] inline-block uppercase";
+                quote.innerText = "Selamat dan sukses! Semoga ilmu yang diperoleh menjadi bekal untuk melangkah menuju jenjang pendidikan yang lebih tinggi.";
+                quote.classList.remove('hidden');
+            } else {
+                badge.className = "bg-[#d93025] text-white font-playfair text-2xl md:text-3xl font-bold tracking-widest px-14 py-3 rounded-2xl shadow-md min-w-[200px] inline-block uppercase";
+                quote.innerText = "Jangan menyerah! Tetap semangat belajar untuk menyongsong masa depan Anda yang cerah.";
+                quote.classList.remove('hidden');
+            }
+        }
+
+        // Confetti effect
+        function triggerConfetti() {
+            const end = Date.now() + 3.5 * 1000;
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.8 },
+                    colors: ['#0f9d58', '#dfb76c', '#fcd34d']
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.8 },
+                    colors: ['#0f9d58', '#dfb76c', '#fcd34d']
+                });
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Download as high quality PDF
+        function downloadCertificatePDF() {
+            if (!selectedStudent) return;
+            const element = document.getElementById('certificate-print-area');
+            const fileSafeName = selectedStudent.nama.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+
+            const opt = {
+                margin: [10, 10, 10, 10],
+                filename: `Surat_Keterangan_Kelulusan_${fileSafeName}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().from(element).set(opt).save().then(() => {
+                showAlert("Berhasil", "Sertifikat PDF berhasil diunduh!", "success");
+            });
+        }
+
+        // ================= ADMIN CONTROLLER =================
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            panel.classList.toggle('translate-x-full');
+        }
+
+        function renderAdminStudentList() {
+            const listEl = document.getElementById('admin-student-list');
+            const countEl = document.getElementById('admin-student-count');
+
+            countEl.innerText = databaseSiswa.length;
+            listEl.innerHTML = '';
+
+            databaseSiswa.forEach((siswa, index) => {
+                const isLulus = siswa.status === "LULUS";
+                const row = document.createElement('div');
+                row.className = "bg-premiumNavy/70 p-3 rounded-lg border border-slate-800 flex justify-between items-center";
+                row.innerHTML = `
+                    <div>
+                        <p class="font-bold text-slate-200">${siswa.nama}</p>
+                        <p class="text-[10px] text-slate-500 font-mono mt-0.5">NISN: ${siswa.nisn}</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="toggleStudentStatus(${index})" class="px-2 py-0.5 rounded font-bold text-[9px] ${isLulus ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">
+                            ${siswa.status}
+                        </button>
+                        <button onclick="deleteStudent(${index})" class="text-slate-500 hover:text-red-400 transition">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+
+            lucide.createIcons();
+        }
+
+        function toggleStudentStatus(index) {
+            databaseSiswa[index].status = databaseSiswa[index].status === "LULUS" ? "TIDAK LULUS" : "LULUS";
+            renderAdminStudentList();
+            showAlert("Berhasil", `Status kelulusan ${databaseSiswa[index].nama} diperbarui!`, "success");
+        }
+
+        function deleteStudent(index) {
+            const name = databaseSiswa[index].nama;
+            databaseSiswa.splice(index, 1);
+            renderAdminStudentList();
+            showAlert("Dihapus", `Siswa ${name} telah dihapus.`, "info");
+        }
+
+        function handleAdminAddStudent() {
+            const name = document.getElementById('admin-add-name').value.trim();
+            const nisn = document.getElementById('admin-add-nisn').value.trim();
+            const gender = document.getElementById('admin-add-gender').value;
+            const status = document.getElementById('admin-add-status').value;
+
+            if (!name || !nisn) {
+                showAlert("Gagal", "Nama Lengkap dan NISN wajib diisi!", "error");
+                return;
+            }
+
+            if (nisn.length < 10 || isNaN(nisn)) {
+                showAlert("Gagal", "NISN harus berupa 10 digit angka!", "error");
+                return;
+            }
+
+            if (databaseSiswa.some(s => s.nisn === nisn)) {
+                showAlert("Duplikasi", "NISN tersebut sudah terdaftar!", "error");
+                return;
+            }
+
+            const newSiswa = {
+                nama: name.toUpperCase(),
+                nisn: nisn,
+                gender: gender,
+                jenjang: "Sekolah Dasar",
+                status: status,
+                nomorSurat: `421.3/${Math.floor(100 + Math.random() * 900)}/35.24.101/2026`
+            };
+
+            databaseSiswa.push(newSiswa);
+            renderAdminStudentList();
+
+            document.getElementById('admin-add-name').value = '';
+            document.getElementById('admin-add-nisn').value = '';
+
+            showAlert("Sukses", `${name} berhasil ditambahkan!`, "success");
+        }
+    </script>
+</body>
+
+</html>
